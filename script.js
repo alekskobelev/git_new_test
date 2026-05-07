@@ -103,14 +103,33 @@ function setLanguage(lang) {
 
 function handleSubmit(event) {
     event.preventDefault();
+
     const name = document.getElementById('name').value;
     const email = document.getElementById('email').value;
-    const message = translations[currentLanguage]['alert-thank']
-        .replace('{name}', name)
-        .replace('{email}', email);
+    const company = document.getElementById('company').value;
+    const message = document.getElementById('message').value;
 
-    alert(message);
-    event.target.reset();
+    const formData = { name, email, company, message };
+
+    fetch('http://localhost:3000/send-email', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+    })
+        .then(response => response.text())
+        .then(data => {
+            const alertMessage = translations[currentLanguage]['alert-thank']
+                .replace('{name}', name)
+                .replace('{email}', email);
+            alert(alertMessage + `\n${data}`); // Добавляем ответ от сервера
+            event.target.reset();
+        })
+        .catch(error => {
+            console.error('Ошибка при отправке формы:', error);
+            alert(translations[currentLanguage]['alert-error'] || 'Произошла ошибка при отправке запроса.');
+        });
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
