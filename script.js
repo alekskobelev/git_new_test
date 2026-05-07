@@ -31,7 +31,8 @@ const translations = {
         'form-message': 'Описание проекта',
         'form-submit': 'Отправить запрос',
         'footer-text': '© 2026 Услуги профессиональной обратной инженерии. Все права защищены.',
-        'alert-thank': 'Спасибо, {name}! Ваш запрос получен.\nМы свяжемся с вами по адресу {email} в ближайшее время.'
+        'alert-thank': 'Спасибо, {name}! Ваш запрос получен.\nМы свяжемся с вами по адресу {email} в ближайшее время.',
+        'alert-error': 'Произошла ошибка при отправке запроса. Пожалуйста, попробуйте позже.' // Добавлено сообщение об ошибке
     },
     en: {
         'nav-services': 'Services',
@@ -64,7 +65,8 @@ const translations = {
         'form-message': 'Project Description',
         'form-submit': 'Send Request',
         'footer-text': '© 2026 Precision Reverse Engineering Services. All rights reserved.',
-        'alert-thank': 'Thank you, {name}! Your request has been received.\nWe\'ll contact you at {email} shortly.'
+        'alert-thank': 'Thank you, {name}! Your request has been received.\nWe\'ll contact you at {email} shortly.',
+        'alert-error': 'An error occurred while sending your request. Please try again later.' // Добавлено сообщение об ошибке
     }
 };
 
